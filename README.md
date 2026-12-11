@@ -1,27 +1,25 @@
-# LearnTrack — Student & Course Management System
+# LearnTrack - Student & Course Management System
 
-LearnTrack is a console-based Core Java application for managing students, courses, and course enrollments using clean Object-Oriented Programming principles and in-memory `ArrayList` storage.
+LearnTrack is a simple console-based Core Java application for managing students, courses, and enrollments. All data is stored in memory using ArrayList, and the code is structured around basic OOP concepts.
 
 ## Features
-- **Student Management**: Register students (with or without email via constructor overloading), list all students, search by ID, and deactivate students.
-- **Course Management**: Add courses, list all courses, and activate or deactivate courses.
-- **Enrollment Management**: Enroll active students into active courses, view enrollments by student ID, and mark enrollments as `COMPLETED` or `CANCELLED`.
-- **Input Validation & Custom Exceptions**: Handles invalid inputs and missing entities cleanly using `InvalidInputException` and `EntityNotFoundException`.
+- Student management: add students with or without an email, view all students, search by ID, and deactivate a student.
+- Course management: add courses, view all courses, and activate or deactivate a course.
+- Enrollment management: enroll active students into active courses, check a student's enrollments, and mark an enrollment as COMPLETED or CANCELLED.
+- Input validation and error handling: catches invalid inputs and missing records using InvalidInputException and EntityNotFoundException.
 
-## Compile & Run
+## Compile and Run
 
-From the project root directory (`LearnTrackStudent&CourseManagement`):
+From the project root folder (LearnTrackStudent&CourseManagement):
 
+On Windows PowerShell:
 ```powershell
-# Compile all Java source files into bin/
 mkdir bin -Force
 javac -d bin (Get-ChildItem -Recurse -Filter *.java src | ForEach-Object { $_.FullName })
-
-# Run the application
 java -cp bin com.airtribe.learntrack.ui.Main
 ```
 
-On macOS/Linux:
+On macOS or Linux:
 ```bash
 mkdir -p bin
 javac -d bin $(find src -name "*.java")
