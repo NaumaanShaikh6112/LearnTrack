@@ -1,16 +1,16 @@
 # Design Notes
 
-## Why `ArrayList` Instead of Fixed-Size Arrays
-In LearnTrack, the number of students, courses, and enrollments grows dynamically as the user interacts with the console menu. Fixed-size arrays (`Student[]`, `Course[]`) require knowing the capacity upfront or manually allocating larger arrays and copying elements when full.
+## Why ArrayList Instead of Arrays
+In LearnTrack, students, courses, and enrollments are added at runtime through the console menu, so we do not know how many items there will be ahead of time. Regular Java arrays have a fixed size, which means you would have to guess a limit or manually copy everything into a bigger array whenever it fills up.
 
-`ArrayList` automatically resizes its underlying storage as records are added, provides clean methods like `add()`, `get()`, `size()`, and `isEmpty()`, and keeps the service classes simple and readable.
+Using ArrayList avoids that boilerplate because it resizes automatically as items are added and gives us simple methods like add, get, size, and isEmpty.
 
-## Where `static` Members Were Used and Why
-- **`IdGenerator`**: Uses `private static` counters (`studentIdCounter`, `courseIdCounter`, `enrollmentIdCounter`) and `public static` methods (`getNextStudentId()`, `getNextCourseId()`, `getNextEnrollmentId()`). Making them `static` ensures a single shared sequence across the entire application without needing to instantiate `IdGenerator`.
-- **`InputValidator`**: Uses `public static` helper methods (`requireNonEmpty`, `parsePositiveInt`) because validation is stateless utility logic that does not depend on any object instance.
-- **`Main`**: Holds `private static final` service instances and menu helper methods so `public static void main(String[] args)` can coordinate the console workflow cleanly.
+## Where static Was Used and Why
+- IdGenerator: Uses private static counters (studentIdCounter, courseIdCounter, enrollmentIdCounter) and static methods (getNextStudentId, getNextCourseId, getNextEnrollmentId). Making these static ensures every part of the app shares one sequence of IDs without having to create an IdGenerator object.
+- InputValidator: Uses static helper methods like requireNonEmpty and parsePositiveInt because input validation is stateless and does not need an object instance.
+- Main: Keeps static service instances and helper methods so the main method can run the console menu directly.
 
 ## What Inheritance Achieved
-`Student` and `Trainer` both extend the `Person` base class. Common attributes (`id`, `firstName`, `lastName`, `email`) and their getters/setters are defined once in `Person`, eliminating code duplication.
+Student and Trainer both extend the Person class. Shared fields (id, firstName, lastName, email) and their getters and setters live in Person instead of being duplicated in both subclasses.
 
-Using `super(...)` in subclass constructors reuses `Person` initialization, while overriding `getDisplayName()` in `Student` and `Trainer` lets each subclass customize its display format polymorphically while sharing the base contract.
+Both subclasses call super(...) in their constructors to reuse Person setup, and each one overrides getDisplayName to format its own details while keeping a common method signature.

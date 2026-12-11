@@ -1,34 +1,32 @@
 # Setup Instructions
 
-## Local JDK Verification
-Verified local Java installation:
-- **JDK Version**: OpenJDK `21.0.12` LTS (Eclipse Temurin `21.0.12+8-LTS`)
-- **Compiler**: `javac 21.0.12`
+## Local JDK Check
+This project was compiled and tested on OpenJDK 21.0.12 LTS (Temurin 21.0.12+8-LTS) with javac 21.0.12.
 
-To verify your own environment, run:
+To check your local Java setup, run:
 ```powershell
 java -version
 javac -version
 ```
 
-## Installing JDK (If Needed)
-1. Download an LTS release of the JDK (e.g., Eclipse Temurin JDK 21) from [adoptium.net](https://adoptium.net/).
-2. Install the JDK and ensure the `bin` directory is added to your system `PATH` environment variable.
-3. Verify `java -version` and `javac -version` in a new terminal.
+## Installing the JDK
+1. Download an LTS version of the JDK (such as Eclipse Temurin JDK 21) from https://adoptium.net/.
+2. Run the installer and make sure the JDK bin folder is added to your system PATH.
+3. Open a new terminal and verify java -version and javac -version work.
 
-## Compiling & Running LearnTrack
-Navigate to the project root folder:
+## Compiling and Running LearnTrack
+Move into the project folder:
 ```powershell
 cd "C:\NoumaanCodes\CODES\JAVA & DSA\CODES\LearnTrackStudent&CourseManagement"
 ```
 
-Create the output directory and compile all `.java` files:
+Create the bin directory and compile all Java files:
 ```powershell
 New-Item -ItemType Directory -Force -Path "bin" | Out-Null
 javac -d "bin" (Get-ChildItem -Recurse -Filter *.java "src" | ForEach-Object { $_.FullName })
 ```
 
-Run the `Main` class:
+Run the application:
 ```powershell
 java -cp "bin" com.airtribe.learntrack.ui.Main
 ```
